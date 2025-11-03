@@ -54,3 +54,6 @@ Consume agent:
     1. in any application
         Rest API's -> agent 
         boto3 -> http client 
+
+
+Agentic AI Framework: Langgraph

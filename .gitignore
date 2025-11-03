@@ -1,1 +1,5 @@
 */.env
+# ignore myenv virtual environment folder
+*/myvenv/
+# ignore Python cache files
+*/__pycache__/

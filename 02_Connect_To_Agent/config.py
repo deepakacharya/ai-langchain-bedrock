@@ -13,6 +13,8 @@ bedrock_agent_client = boto3.client(
     region_name=REGION,
 )
 
+# Bedrock Agent response parser
+# streaming data from EventStream format to text output
 def parse_event_stream(response) -> str:
             """
             Parse the EventStream 'completion' in the Bedrock Agent response and
