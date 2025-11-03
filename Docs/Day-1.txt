@@ -1,0 +1,56 @@
+12.00 
+1.30 - 2.30 
+4.30
+
+
+Agentic AI systems are planning the execution of tasks:
+
+Agent OS -> Orcastrator
+    1. agents 
+    2. tools 
+
+1. recruit a java fsd with 5 years experience and post only in internal portal
+    1. generate the jd - agent
+    2. post to internal system - tool
+
+2. recruit a java fsd with 5 years experience and post in internal and external portals
+    1. generate the jd
+    2. post to internal system 
+    3. post in external system -> 
+
+3. recruit a java fsd with 5 years experience and post in internal and external portals and store data in my database
+    1. generate the jd
+    2. post to internal system 
+    3. post in external system -> 
+    4. store data in db 
+
+
+Lookup: 
+    1. naukri -> external system for posting job ->  url -> credentials 
+    2. db -> external system to store the resuems -> driver connection string and credentials 
+
+
+Retrevial Augmentation Generation:
+    LLM -> content -> limitations  
+        1. stateless -> dont remember previous interation 
+            1. security 
+        2. no of tokens which can be sent and recived 
+
+    Framework -> 
+        llm interation -> relevant data 
+
+    PDF -> Chunks -> Embed -> vector store -> fetch relevant chunks 
+    prompt -> retrevial -> Augment -> llm -> generation 
+
+Bedrock: 
+    1. AI Modle -> use the trained mode -> 
+        1. Foundational Model -> vendor -> generic use case
+        2. Custom model -> proprietory data sets 
+
+Sagemaker -> 
+    1. Model Development -> Training the model
+
+Consume agent: 
+    1. in any application
+        Rest API's -> agent 
+        boto3 -> http client 
