@@ -25,7 +25,8 @@
         llm.invoke(prompt1)
         prompt1 = "sum of 2 and 3"
         prompt2 = "sub 5 with 3"
-        prompt3 = "add 2 and 3 and multiply with 6" 
+        prompt3 = "add 2 and 3 and multiply with 6"
+        propmt4 = "hello" 
 
     4. tool to be called response 
         add = 5 
