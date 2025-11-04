@@ -34,7 +34,7 @@ Retrevial Augmentation Generation:
     LLM -> content -> limitations  
         1. stateless -> dont remember previous interation 
             1. security 
-        2. no of tokens which can be sent and recived 
+        2. no of tokens which can be sent and recived in one converstationwith llm -> 8k token 
 
     Framework -> 
         llm interation -> relevant data 

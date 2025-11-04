@@ -1,0 +1,44 @@
+
+
+1. Graph -> 
+    nodes
+        1. start
+        2. end 
+        3. node 
+        4. tool node
+    edges 
+        1. edge 
+        2. conditional edge
+2. Graph.Build
+3. Graph.Invoke({state})
+
+
+1. model 
+    LLM models should support tool calling or function calling.
+    1. some function or tools 
+        1. multiple
+        2. add - tag """ description of the tool [method for addtion with two arguments a and b] """
+        3. subtract 
+    2. bind the tools [multiple,add,subtract]
+
+    3. excute our llm model -> 
+        llm.invoke(prompt1)
+        prompt1 = "sum of 2 and 3"
+        prompt2 = "sub 5 with 3"
+        prompt3 = "add 2 and 3 and multiply with 6" 
+
+    4. tool to be called response 
+        add = 5 
+        multiply = 30
+
+        list of states -> Reducers ->
+            add response is 5= $addresult
+            multiply input $addresult and 6 response is 30 
+
+    5. call the tool 
+
+    6. give the tool return value to llm to prepare the response
+
+AIMessage(content=[{'type': 'text', 'text': "<thinking>The User wants to know the result of multiplying 2 by 3. I can achieve this using the 'multiply' tool.</thinking>\n"}, {'type': 'tool_use', 'name': 'multiply', 'input': {'a': 2, 'b': 3}, 'id': 'tooluse_zQ54-_JORYOaHgeN9cMTOg'}], additional_kwargs={}, response_metadata={'ResponseMetadata': {'RequestId': 'fc1d5e19-8866-4c6b-b7e7-68c999afe7b4', 'HTTPStatusCode': 200, 'HTTPHeaders': {'date': 'Tue, 04 Nov 2025 05:03:51 GMT', 'content-type': 'application/json', 'content-length': '428', 'connection': 'keep-alive', 'x-amzn-requestid': 'fc1d5e19-8866-4c6b-b7e7-68c999afe7b4'}, 'RetryAttempts': 1}, 'stopReason': 'tool_use', 'metrics': {'latencyMs': [524]}, 'model_provider': 'bedrock_converse', 'model_name': 'amazon.nova-lite-v1:0'}, id='lc_run--3931beb3-f8fa-437a-afe1-1958fc23ab23-0', tool_calls=[{'name': 'multiply', 'args': {'a': 2, 'b': 3}, 'id': 'tooluse_zQ54-_JORYOaHgeN9cMTOg', 'type': 'tool_call'}], usage_metadata={'input_tokens': 421, 'output_tokens': 50, 'total_tokens': 471, 'input_token_details': {'cache_creation': 0, 'cache_read': 0}})
+
+AIMessage(content=[{'type': 'text', 'text': "<thinking>I need to update the employee details in the database. I have the employee ID and the detail that needs to be updated. The tool 'updateEmployeeDetails' can be used for this task. I'll need to provide the employee ID and a dictionary containing the details to be updated.</thinking>\n"}, {'type': 'tool_use', 'name': 'updateEmployeeDetails', 'input': {'details': {'name': 'jai'}, 'emp_id': '1'}, 'id': 'tooluse_u9HYeZZRRc6A-yQZ6_-9TA'}], additional_kwargs={}, response_metadata={'ResponseMetadata': {'RequestId': 'e3d116e5-6abc-4bdc-8d1b-dcf4faa8154c', 'HTTPStatusCode': 200, 'HTTPHeaders': {'date': 'Tue, 04 Nov 2025 05:18:45 GMT', 'content-type': 'application/json', 'content-length': '635', 'connection': 'keep-alive', 'x-amzn-requestid': 'e3d116e5-6abc-4bdc-8d1b-dcf4faa8154c'}, 'RetryAttempts': 1}, 'stopReason': 'tool_use', 'metrics': {'latencyMs': [801]}, 'model_provider': 'bedrock_converse', 'model_name': 'amazon.nova-lite-v1:0'}, id='lc_run--fbc9655b-c147-44b3-8f30-c8d4c27ac9b7-0', tool_calls=[{'name': 'updateEmployeeDetails', 'args': {'details': {'name': 'jai'}, 'emp_id': '1'}, 'id': 'tooluse_u9HYeZZRRc6A-yQZ6_-9TA', 'type': 'tool_call'}], usage_metadata={'input_tokens': 560, 'output_tokens': 89, 'total_tokens': 649, 'input_token_details': {'cache_creation': 0, 'cache_read': 0}})
