@@ -32,6 +32,7 @@ StateSnapshot(values={'messages': [HumanMessage(content='Multiply 2 and 3', addi
 
 Human in loop concept: 
     1. execute a graph in a streamed manner 
+        1. graph.stream(HummanMessage(""), threadconfig {id, checkpoint}, stream_mode="value" )
     2. events 
     3. memory -> snapshot -> thread 1
     4. update the snaphot what to be executed next -> 
@@ -40,3 +41,9 @@ Human in loop concept:
     5. execute the graph 
         1. graph.stream(none, threadconfig {id, checkpoint}, stream_mode="value" )
     6. output
+
+    graph.stream(input,thread,configstream, interupt=["beforecalling",])
+
+    toolkit -> 
+
+tool -> getting realtime data -> tool_call tavily, weather.com
