@@ -1,0 +1,13 @@
+Day 1
+------
+1. creating custom aws bedrock agent and access same using streamlit UI
+git clone https://github.com/vijaynvb/ellucian_AAI2.git
+git pull
+cd 02_Connect_To_Agent
+cp .env.example .env // add env variable values for your training user
+pip install -r requirements.txt
+streamlit run app.py
+
+2. Langgraph 
+cd 03_langgraph
+echo "LANGSMITH_API_KEY=" > .env
