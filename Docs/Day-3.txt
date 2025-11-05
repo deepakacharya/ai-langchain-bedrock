@@ -1,0 +1,16 @@
+
+
+1. Aws Agents 
+2. Graphs -> rules, workflow, RPA's
+3. Agentic AI Graphs
+4. Langgraph -> framework ->
+    1. Agent[oracastraction] -> Local agent -> manage multiple nodes and edges
+        : tools_calling [functions, nodes]
+        : memory -> short term and long term
+        : Summurziation
+        : Humman in Loop -> 
+            prompt -> add 2 and 3 and multiply with 6 before proceding further get a approval and divide by 2
+                tool_calls: [add,multiply,[interupt for approval], divide]
+
+    2. Agentic AI [Orcastration] -> manage multiple agents
+        : tools_calling [functions, agent]
