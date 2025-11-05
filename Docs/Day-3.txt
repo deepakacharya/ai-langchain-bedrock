@@ -28,3 +28,15 @@ graph.stream() -> events -> set of data updated in a timely maner ->
 
 
 StateSnapshot(values={'messages': [HumanMessage(content='Multiply 2 and 3', additional_kwargs={}, response_metadata={}, id='637e2c3b-f83e-49be-acfd-7156fc64cc5d'), AIMessage(content=[{'type': 'text', 'text': "<thinking>The User has asked to multiply two numbers, 2 and 3. The 'multiply' tool can be used for this purpose.</thinking>\n"}, {'type': 'tool_use', 'name': 'multiply', 'input': {'a': 2, 'b': 3}, 'id': 'tooluse_NC8xPRsATPKhqbsPrZjGSw'}], additional_kwargs={}, response_metadata={'ResponseMetadata': {'RequestId': '8c102ef5-692e-4993-8b1a-a0242cbef2eb', 'HTTPStatusCode': 200, 'HTTPHeaders': {'date': 'Wed, 05 Nov 2025 05:15:49 GMT', 'content-type': 'application/json', 'content-length': '428', 'connection': 'keep-alive', 'x-amzn-requestid': '8c102ef5-692e-4993-8b1a-a0242cbef2eb'}, 'RetryAttempts': 0}, 'stopReason': 'tool_use', 'metrics': {'latencyMs': [533]}, 'model_provider': 'bedrock_converse', 'model_name': 'amazon.nova-lite-v1:0'}, id='lc_run--1a26f784-93a7-4766-952c-f901b784d028-0', tool_calls=[{'name': 'multiply', 'args': {'a': 2, 'b': 3}, 'id': 'tooluse_NC8xPRsATPKhqbsPrZjGSw', 'type': 'tool_call'}], usage_metadata={'input_tokens': 556, 'output_tokens': 51, 'total_tokens': 607, 'input_token_details': {'cache_creation': 0, 'cache_read': 0}}), ToolMessage(content='6', name='multiply', id='6cd4dfc2-a119-4f27-8a59-8e4238f8044e', tool_call_id='tooluse_NC8xPRsATPKhqbsPrZjGSw'), AIMessage(content="<thinking>The 'multiply' tool has completed its task and provided the result. I will now share the result with the User.</thinking>\n\nThe result of multiplying 2 and 3 is 6.", additional_kwargs={}, response_metadata={'ResponseMetadata': {'RequestId': 'c346e168-2055-48eb-b343-67518bf16b02', 'HTTPStatusCode': 200, 'HTTPHeaders': {'date': 'Wed, 05 Nov 2025 05:15:49 GMT', 'content-type': 'application/json', 'content-length': '378', 'connection': 'keep-alive', 'x-amzn-requestid': 'c346e168-2055-48eb-b343-67518bf16b02'}, 'RetryAttempts': 0}, 'stopReason': 'end_turn', 'metrics': {'latencyMs': [487]}, 'model_provider': 'bedrock_converse', 'model_name': 'amazon.nova-lite-v1:0'}, id='lc_run--006ce09a-c96a-4424-aed3-c20ae3d09081-0', usage_metadata={'input_tokens': 633, 'output_tokens': 42, 'total_tokens': 675, 'input_token_details': {'cache_creation': 0, 'cache_read': 0}})]}, next=(), config={'configurable': {'thread_id': '1', 'checkpoint_ns': '', 'checkpoint_id': '1f0ba067-e1c5-66fc-8003-4ade57dac4f5'}}, metadata={'source': 'loop', 'step': 3, 'parents': {}}, created_at='2025-11-05T05:15:49.684188+00:00', parent_config={'configurable': {'thread_id': '1', 'checkpoint_ns': '', 'checkpoint_id': '1f0ba067-da8e-612c-8002-025854cd559d'}}, tasks=(), interrupts=())
+
+
+Human in loop concept: 
+    1. execute a graph in a streamed manner 
+    2. events 
+    3. memory -> snapshot -> thread 1
+    4. update the snaphot what to be executed next -> 
+        1. fork -> copy the snapshot 
+        2. graph.update_state(modified_snapshot)
+    5. execute the graph 
+        1. graph.stream(none, threadconfig {id, checkpoint}, stream_mode="value" )
+    6. output
